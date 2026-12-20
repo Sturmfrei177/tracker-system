@@ -12,7 +12,7 @@
             <dt>Code</dt>
             <dd>{{ $instrument->code }}</dd>
             <dt>Section</dt>
-            <dd>{{ $instrument->section }}</dd>
+            <dd><a href="{{ route('sections.show', $instrument->section) }}">{{ $instrument->section->name }}</a></dd>
             <dt>Brand</dt>
             <dd>{{ $instrument->brand ?? 'Not recorded' }}</dd>
             <dt>Condition</dt>

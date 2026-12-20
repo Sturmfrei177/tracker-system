@@ -15,13 +15,16 @@
 
 <label>
     Section
-    <select name="section" @error('section') aria-invalid="true" @enderror required>
+    <select name="section_id" @error('section_id') aria-invalid="true" @enderror required>
         <option value="">Choose a section</option>
-        @foreach ($instrument::SECTIONS as $section)
-            <option value="{{ $section }}" @selected(old('section', $instrument->section) === $section)>{{ $section }}</option>
+        @foreach ($sections as $section)
+            <option value="{{ $section->id }}" @selected(old('section_id', $instrument->section_id) == $section->id)>{{ $section->name }}</option>
         @endforeach
     </select>
-    @error('section') <small>{{ $message }}</small> @enderror
+    @error('section_id') <small>{{ $message }}</small> @enderror
+    @if ($sections->isEmpty())
+        <small>There are no sections yet. <a href="{{ route('sections.create') }}">Add a section first.</a></small>
+    @endif
 </label>
 
 <label>

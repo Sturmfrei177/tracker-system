@@ -26,7 +26,7 @@
                     <tr>
                         <td class="code muted">{{ $instrument->code }}</td>
                         <td><a href="{{ route('instruments.show', $instrument) }}">{{ $instrument->name }}</a></td>
-                        <td>{{ $instrument->section }}</td>
+                        <td>{{ $instrument->section->name }}</td>
                         <td>@include('instruments.condition')</td>
                     </tr>
                 @empty

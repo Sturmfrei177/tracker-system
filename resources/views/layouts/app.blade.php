@@ -14,11 +14,11 @@
             <ul>
                 <li><a href="{{ route('home') }}" class="brand">Orchestra Instrument Tracker</a></li>
             </ul>
-            {{-- aria-current marks the page you are on, and style.css underlines it. --}}
+            {{-- aria-current marks the part of the site you are in, and style.css underlines it. --}}
             <ul>
                 <li><a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a></li>
-                <li><a href="{{ route('instruments.index') }}" @if (request()->routeIs('instruments.index')) aria-current="page" @endif>Instruments</a></li>
-                <li><a href="{{ route('instruments.create') }}" @if (request()->routeIs('instruments.create')) aria-current="page" @endif>Add instrument</a></li>
+                <li><a href="{{ route('instruments.index') }}" @if (request()->routeIs('instruments.*')) aria-current="page" @endif>Instruments</a></li>
+                <li><a href="{{ route('sections.index') }}" @if (request()->routeIs('sections.*')) aria-current="page" @endif>Sections</a></li>
             </ul>
         </nav>
     </header>
@@ -26,6 +26,10 @@
     <main class="container">
         @if (session('status'))
             <p class="notice" role="status">{{ session('status') }}</p>
+        @endif
+
+        @if (session('error'))
+            <p class="notice notice-error" role="alert">{{ session('error') }}</p>
         @endif
 
         @yield('content')

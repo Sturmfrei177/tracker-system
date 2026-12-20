@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Instrument;
+use App\Models\Section;
 use Database\Seeders\InstrumentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -16,7 +17,7 @@ class InstrumentTest extends TestCase
         return array_merge([
             'code' => 'FL-02',
             'name' => 'Flute',
-            'section' => 'Woodwind',
+            'section_id' => Section::firstOrCreate(['name' => 'Woodwind'])->id,
             'brand' => 'Yamaha',
             'condition' => 'Good',
         ], $changes);
@@ -28,7 +29,7 @@ class InstrumentTest extends TestCase
 
         Instrument::create($this->details());
 
-        $this->get('/instruments')->assertOk()->assertSee('FL-02');
+        $this->get('/instruments')->assertOk()->assertSee('FL-02')->assertSee('Woodwind');
     }
 
     public function test_an_instrument_can_be_added(): void
@@ -43,8 +44,8 @@ class InstrumentTest extends TestCase
 
     public function test_bad_details_are_rejected(): void
     {
-        $this->post('/instruments', $this->details(['code' => '', 'name' => '', 'section' => 'Kitchen', 'condition' => 'Lost']))
-            ->assertSessionHasErrors(['code', 'name', 'section', 'condition']);
+        $this->post('/instruments', $this->details(['code' => '', 'name' => '', 'section_id' => 999, 'condition' => 'Lost']))
+            ->assertSessionHasErrors(['code', 'name', 'section_id', 'condition']);
 
         $this->assertDatabaseCount('instruments', 0);
     }
@@ -93,5 +94,6 @@ class InstrumentTest extends TestCase
         $this->seed(InstrumentSeeder::class);
 
         $this->assertDatabaseCount('instruments', 4);
+        $this->assertDatabaseCount('sections', 4);
     }
 }

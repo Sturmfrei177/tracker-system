@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Instrument;
+use App\Models\Section;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -17,13 +18,17 @@ class InstrumentController extends Controller
     // GET /instruments
     public function index()
     {
-        return view('instruments.index', ['instruments' => Instrument::orderBy('code')->get()]);
+        // with('section') loads all the sections in one query instead of one per row.
+        return view('instruments.index', ['instruments' => Instrument::with('section')->orderBy('code')->get()]);
     }
 
     // GET /instruments/create
     public function create()
     {
-        return view('instruments.create', ['instrument' => new Instrument]);
+        return view('instruments.create', [
+            'instrument' => new Instrument,
+            'sections' => Section::orderBy('name')->get(),
+        ]);
     }
 
     // POST /instruments
@@ -44,7 +49,10 @@ class InstrumentController extends Controller
     // GET /instruments/{instrument}/edit
     public function edit(Instrument $instrument)
     {
-        return view('instruments.edit', ['instrument' => $instrument]);
+        return view('instruments.edit', [
+            'instrument' => $instrument,
+            'sections' => Section::orderBy('name')->get(),
+        ]);
     }
 
     // PUT /instruments/{instrument}
@@ -72,7 +80,7 @@ class InstrumentController extends Controller
             // No two instruments may share a code. When editing, skip the instrument's own row.
             'code' => ['required', 'string', 'max:20', Rule::unique('instruments')->ignore($instrument)],
             'name' => ['required', 'string', 'max:100'],
-            'section' => ['required', Rule::in(Instrument::SECTIONS)],
+            'section_id' => ['required', Rule::exists('sections', 'id')],
             'brand' => ['nullable', 'string', 'max:100'],
             'condition' => ['required', Rule::in(Instrument::CONDITIONS)],
         ]);

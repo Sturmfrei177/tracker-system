@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Instrument;
+use App\Models\Section;
 use Illuminate\Database\Seeder;
 
 class InstrumentSeeder extends Seeder
@@ -16,9 +16,12 @@ class InstrumentSeeder extends Seeder
             ['code' => 'SD-01', 'name' => 'Snare drum', 'section' => 'Percussion', 'brand' => 'Pearl', 'condition' => 'Fair'],
         ];
 
-        // firstOrCreate looks for the code first, so running this twice does not add copies.
+        // firstOrCreate looks for a match first, so running this twice does not add copies.
         foreach ($instruments as $instrument) {
-            Instrument::firstOrCreate(['code' => $instrument['code']], $instrument);
+            $section = Section::firstOrCreate(['name' => $instrument['section']]);
+            unset($instrument['section']);
+
+            $section->instruments()->firstOrCreate(['code' => $instrument['code']], $instrument);
         }
     }
 }
