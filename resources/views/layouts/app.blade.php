@@ -3,26 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>@yield('title', 'Orchestra Instrument Tracker')</title>
     <link rel="stylesheet" href="{{ asset('css/pico.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
-    <header class="container">
-        <nav>
+    <header class="site-header">
+        <nav class="container">
             <ul>
-                <li><strong>Orchestra Instrument Tracker</strong></li>
+                <li><a href="{{ route('home') }}" class="brand">Orchestra Instrument Tracker</a></li>
             </ul>
+            {{-- aria-current marks the page you are on, and style.css underlines it. --}}
             <ul>
-                <li><a href="{{ route('home') }}">Home</a></li>
-                <li><a href="{{ route('instruments.index') }}">Instruments</a></li>
-                <li><a href="{{ route('instruments.create') }}">Add instrument</a></li>
+                <li><a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a></li>
+                <li><a href="{{ route('instruments.index') }}" @if (request()->routeIs('instruments.index')) aria-current="page" @endif>Instruments</a></li>
+                <li><a href="{{ route('instruments.create') }}" @if (request()->routeIs('instruments.create')) aria-current="page" @endif>Add instrument</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="container">
         @if (session('status'))
-            <article role="status">{{ session('status') }}</article>
+            <p class="notice" role="status">{{ session('status') }}</p>
         @endif
 
         @yield('content')

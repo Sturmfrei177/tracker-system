@@ -1,0 +1,234 @@
+/* Our own look, loaded after Pico so these values win. */
+
+/* One accent colour: burgundy, like a concert hall curtain. */
+:root {
+    --pico-font-size: 100%;
+    --pico-border-radius: 0.5rem;
+    --pico-form-element-spacing-vertical: 0.6rem;
+}
+
+[data-theme="light"],
+:root:not([data-theme="dark"]) {
+    --pico-primary: #8c2b42;
+    --pico-primary-hover: #6d1f32;
+    --pico-primary-underline: rgba(140, 43, 66, 0.4);
+    --pico-primary-focus: rgba(140, 43, 66, 0.3);
+    --pico-primary-background: #8c2b42;
+    --pico-primary-border: #8c2b42;
+    --pico-primary-hover-background: #6d1f32;
+    --pico-primary-hover-border: #6d1f32;
+    --pico-background-color: #f6f5f7;
+    --pico-form-element-background-color: #ffffff;
+    --panel: #ffffff;
+    --line: #e2dfe5;
+    --good: #1d7a4c;
+    --fair: #94600a;
+    --repair: #b3262e;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --pico-primary: #f09db0;
+        --pico-primary-hover: #f9c6d1;
+        --pico-primary-underline: rgba(240, 157, 176, 0.4);
+        --pico-primary-focus: rgba(240, 157, 176, 0.35);
+        --pico-primary-background: #a5374f;
+        --pico-primary-border: #a5374f;
+        --pico-primary-hover-background: #bb4660;
+        --pico-primary-hover-border: #bb4660;
+        --pico-background-color: #141217;
+        --pico-form-element-background-color: #141217;
+        --pico-form-element-active-background-color: #141217;
+        --pico-form-element-border-color: #4a4352;
+        --pico-muted-color: #aaa3b3;
+        --panel: #1d1a21;
+        --line: #332e39;
+        --good: #6fcf9b;
+        --fair: #e6b35c;
+        --repair: #f58a8f;
+    }
+}
+
+.container {
+    max-width: 60rem;
+}
+
+main.container {
+    padding-block: 2rem 3rem;
+}
+
+/* Header */
+.site-header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header nav {
+    flex-wrap: wrap;
+}
+
+.brand {
+    color: var(--pico-h1-color);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-header [aria-current="page"] {
+    border-radius: 0;
+    box-shadow: inset 0 -2px 0 var(--pico-primary);
+    font-weight: 600;
+}
+
+/* Page title, with its button on the right */
+.page-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.page-title h1,
+.page-title p {
+    margin: 0;
+}
+
+.page-title h1 {
+    font-size: 1.75rem;
+}
+
+.muted {
+    color: var(--pico-muted-color);
+}
+
+/* Box around tables, details and forms */
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--pico-border-radius);
+}
+
+.panel.padded {
+    padding: 1.5rem;
+}
+
+.narrow {
+    max-width: 36rem;
+}
+
+form.panel {
+    margin-bottom: 1.25rem;
+}
+
+form.panel > :last-child {
+    margin-bottom: 0;
+}
+
+.panel table {
+    margin: 0;
+}
+
+.panel th,
+.panel td {
+    background: transparent;
+    border-color: var(--line);
+    padding: 0.85rem 1.25rem;
+}
+
+.panel thead th {
+    border-bottom-width: 1px;
+    color: var(--pico-muted-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.panel tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.panel tbody tr:hover {
+    background: var(--pico-background-color);
+}
+
+.code {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Condition label: a coloured dot and matching text */
+.condition {
+    white-space: nowrap;
+}
+
+.condition::before {
+    background: currentColor;
+    border-radius: 50%;
+    content: "";
+    display: inline-block;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    width: 0.5rem;
+}
+
+.condition-good { color: var(--good); }
+.condition-fair { color: var(--fair); }
+.condition-needs-repair { color: var(--repair); }
+
+/* Instrument details */
+.details {
+    display: grid;
+    gap: 0.85rem 1.5rem;
+    grid-template-columns: max-content 1fr;
+    margin: 0;
+}
+
+.details dt {
+    color: var(--pico-muted-color);
+    font-weight: 400;
+}
+
+.details dd {
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+}
+
+.actions form,
+.actions button {
+    margin: 0;
+    width: auto;
+}
+
+/* "Instrument added." and similar messages */
+.notice {
+    background: var(--panel);
+    border: 1px solid var(--good);
+    border-radius: var(--pico-border-radius);
+    color: var(--good);
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1.25rem;
+}
+
+/* Phones */
+@media (max-width: 575px) {
+    .site-header ul:last-child {
+        margin-left: calc(var(--pico-nav-element-spacing-horizontal) * -1);
+    }
+
+    .panel th,
+    .panel td {
+        font-size: 0.875rem;
+        padding: 0.75rem 0.5rem;
+    }
+
+    .panel th:first-child,
+    .panel td:first-child {
+        padding-left: 0.85rem;
+    }
+}

@@ -3,9 +3,11 @@
 @section('title', 'Add instrument')
 
 @section('content')
-    <h1>Add instrument</h1>
+    <div class="page-title">
+        <h1>Add instrument</h1>
+    </div>
 
-    <form method="POST" action="{{ route('instruments.store') }}">
+    <form method="POST" class="panel padded narrow" action="{{ route('instruments.store') }}">
         @include('instruments.fields')
         <button type="submit">Add instrument</button>
     </form>

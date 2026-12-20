@@ -3,23 +3,33 @@
 @section('title', $instrument->name)
 
 @section('content')
-    <h1>{{ $instrument->name }}</h1>
+    <div class="page-title">
+        <h1>{{ $instrument->name }}</h1>
+    </div>
 
-    <ul>
-        <li>Code: {{ $instrument->code }}</li>
-        <li>Section: {{ $instrument->section }}</li>
-        <li>Brand: {{ $instrument->brand ?? 'Not recorded' }}</li>
-        <li>Condition: {{ $instrument->condition }}</li>
-    </ul>
+    <div class="panel padded narrow">
+        <dl class="details">
+            <dt>Code</dt>
+            <dd>{{ $instrument->code }}</dd>
+            <dt>Section</dt>
+            <dd>{{ $instrument->section }}</dd>
+            <dt>Brand</dt>
+            <dd>{{ $instrument->brand ?? 'Not recorded' }}</dd>
+            <dt>Condition</dt>
+            <dd>@include('instruments.condition')</dd>
+        </dl>
+    </div>
 
-    <p><a href="{{ route('instruments.edit', $instrument) }}" role="button">Edit</a></p>
+    <div class="actions">
+        <a href="{{ route('instruments.edit', $instrument) }}" role="button">Edit</a>
 
-    <form method="POST" action="{{ route('instruments.destroy', $instrument) }}"
-          onsubmit="return confirm('Delete this instrument? This cannot be undone.')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="secondary outline" style="width: auto">Delete</button>
-    </form>
+        <form method="POST" action="{{ route('instruments.destroy', $instrument) }}"
+              onsubmit="return confirm('Delete this instrument? This cannot be undone.')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="secondary outline">Delete</button>
+        </form>
+    </div>
 
     <p><a href="{{ route('instruments.index') }}">Back to all instruments</a></p>
 @endsection

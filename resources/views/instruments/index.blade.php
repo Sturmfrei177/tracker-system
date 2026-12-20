@@ -3,11 +3,15 @@
 @section('title', 'Instruments')
 
 @section('content')
-    <h1>Instruments</h1>
+    <div class="page-title">
+        <div>
+            <h1>Instruments</h1>
+            <p class="muted">{{ $instruments->count() }} on record</p>
+        </div>
+        <a href="{{ route('instruments.create') }}" role="button">Add instrument</a>
+    </div>
 
-    <p><a href="{{ route('instruments.create') }}" role="button">Add instrument</a></p>
-
-    <div class="overflow-auto">
+    <div class="panel overflow-auto">
         <table>
             <thead>
                 <tr>
@@ -20,10 +24,10 @@
             <tbody>
                 @forelse ($instruments as $instrument)
                     <tr>
-                        <td>{{ $instrument->code }}</td>
+                        <td class="code muted">{{ $instrument->code }}</td>
                         <td><a href="{{ route('instruments.show', $instrument) }}">{{ $instrument->name }}</a></td>
                         <td>{{ $instrument->section }}</td>
-                        <td>{{ $instrument->condition }}</td>
+                        <td>@include('instruments.condition')</td>
                     </tr>
                 @empty
                     <tr>
