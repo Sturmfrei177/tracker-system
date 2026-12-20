@@ -6,8 +6,5 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [InstrumentController::class, 'home'])
     ->name('home');
 
-Route::get('/instruments', [InstrumentController::class, 'index'])
-    ->name('instruments.index');
-
-Route::get('/instruments/{id}', [InstrumentController::class, 'show'])
-    ->name('instruments.show');
+// One line for all seven instrument addresses: list, add, save, view, edit, update, delete.
+Route::resource('instruments', InstrumentController::class);

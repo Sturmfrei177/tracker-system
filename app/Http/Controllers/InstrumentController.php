@@ -2,39 +2,79 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Instrument;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
 class InstrumentController extends Controller
 {
-    // Address: /
+    // GET /
     public function home()
     {
-        return view('home', ['total' => count($this->sampleInstruments())]);
+        return view('home', ['total' => Instrument::count()]);
     }
 
-    // Address: /instruments
+    // GET /instruments
     public function index()
     {
-        return view('instruments.index', ['instruments' => $this->sampleInstruments()]);
+        return view('instruments.index', ['instruments' => Instrument::orderBy('code')->get()]);
     }
 
-    // Address: /instruments/{id}
-    public function show($id)
+    // GET /instruments/create
+    public function create()
     {
-        $instruments = $this->sampleInstruments();
-
-        // No instrument has this number, so show the "404 Not Found" page.
-        abort_unless(isset($instruments[$id]), 404);
-
-        return view('instruments.show', ['id' => $id, 'instrument' => $instruments[$id]]);
+        return view('instruments.create', ['instrument' => new Instrument]);
     }
 
-    // Sample data only. In Module III this is replaced by a real database table.
-    private function sampleInstruments()
+    // POST /instruments
+    public function store(Request $request)
     {
-        return [
-            1 => ['name' => 'Flute', 'section' => 'Woodwind', 'brand' => 'Yamaha', 'condition' => 'Good', 'holder' => 'Member 1'],
-            2 => ['name' => 'Trumpet', 'section' => 'Brass', 'brand' => 'Bach', 'condition' => 'Needs repair', 'holder' => 'Not assigned'],
-            3 => ['name' => 'Violin', 'section' => 'Strings', 'brand' => 'Stentor', 'condition' => 'Good', 'holder' => 'Member 2'],
-            4 => ['name' => 'Snare drum', 'section' => 'Percussion', 'brand' => 'Pearl', 'condition' => 'Fair', 'holder' => 'Member 3'],
-        ];
+        $instrument = Instrument::create($this->validated($request));
+
+        return redirect()->route('instruments.show', $instrument)
+            ->with('status', 'Instrument added.');
+    }
+
+    // GET /instruments/{instrument}
+    public function show(Instrument $instrument)
+    {
+        return view('instruments.show', ['instrument' => $instrument]);
+    }
+
+    // GET /instruments/{instrument}/edit
+    public function edit(Instrument $instrument)
+    {
+        return view('instruments.edit', ['instrument' => $instrument]);
+    }
+
+    // PUT /instruments/{instrument}
+    public function update(Request $request, Instrument $instrument)
+    {
+        $instrument->update($this->validated($request, $instrument));
+
+        return redirect()->route('instruments.show', $instrument)
+            ->with('status', 'Changes saved.');
+    }
+
+    // DELETE /instruments/{instrument}
+    public function destroy(Instrument $instrument)
+    {
+        $instrument->delete();
+
+        return redirect()->route('instruments.index')
+            ->with('status', 'Instrument deleted.');
+    }
+
+    // The rules for both the add form and the edit form.
+    private function validated(Request $request, ?Instrument $instrument = null): array
+    {
+        return $request->validate([
+            // No two instruments may share a code. When editing, skip the instrument's own row.
+            'code' => ['required', 'string', 'max:20', Rule::unique('instruments')->ignore($instrument)],
+            'name' => ['required', 'string', 'max:100'],
+            'section' => ['required', Rule::in(Instrument::SECTIONS)],
+            'brand' => ['nullable', 'string', 'max:100'],
+            'condition' => ['required', Rule::in(Instrument::CONDITIONS)],
+        ]);
     }
 }

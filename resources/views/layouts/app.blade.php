@@ -15,12 +15,16 @@
             <ul>
                 <li><a href="{{ route('home') }}">Home</a></li>
                 <li><a href="{{ route('instruments.index') }}">Instruments</a></li>
-                <li><a href="{{ route('instruments.show', 1) }}">Instrument 1</a></li>
+                <li><a href="{{ route('instruments.create') }}">Add instrument</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="container">
+        @if (session('status'))
+            <article role="status">{{ session('status') }}</article>
+        @endif
+
         @yield('content')
     </main>
 </body>
